@@ -145,6 +145,31 @@
   .dl-foot{margin-top:22px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
   .dl-foot svg{color:var(--green);flex:none}
 
+  /* Download trust notice */
+  .dl-notice{margin-top:28px;background:#FFFBEB;border:1px solid #F2D492;border-radius:14px;padding:26px 26px 22px;box-shadow:0 1px 2px rgba(146,104,12,.05),0 10px 28px rgba(146,104,12,.07)}
+  .dl-notice-head{display:flex;gap:14px;align-items:flex-start}
+  .dl-notice-icon{width:44px;height:44px;flex:none;border-radius:11px;background:#FEF3C7;color:#92400E;display:grid;place-items:center;border:1px solid #FDE68A}
+  .dl-notice h3{font-size:19px;font-weight:800;line-height:1.35;color:#78350F}
+  .dl-notice h3 code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:rgba(255,255,255,.75);border:1px solid #F2D492;border-radius:6px;padding:1px 6px;word-break:break-all}
+  .dl-notice-intro{margin:8px 0 0;font-size:14.5px;line-height:1.75;color:#57534E}
+  .dl-notice-intro b{color:#78350F}
+  .dl-notice-intro .fname{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#fff;border:1px solid #E7E5E4;border-radius:6px;padding:1px 6px;word-break:break-all;color:#44403C}
+  .dl-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+  @media(max-width:760px){.dl-steps{grid-template-columns:1fr}.dl-notice{padding:22px 18px 18px}}
+  .dl-step{background:#fff;border:1px solid #FDE68A;border-radius:11px;padding:17px 18px}
+  .dl-step-top{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+  .dl-step-num{width:26px;height:26px;flex:none;border-radius:50%;background:#92400E;color:#fff;display:grid;place-items:center;font-size:13.5px;font-weight:800}
+  .dl-step h4{margin:0;font-size:15.5px;font-weight:700;color:var(--ink)}
+  .dl-step ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7;color:var(--body)}
+  .dl-step ol b{color:var(--ink)}
+  .dl-step p{margin:0;font-size:14px;line-height:1.7;color:var(--body)}
+  .dl-step p b{color:var(--ink)}
+  .dl-notice-foot{margin-top:18px;padding-top:15px;border-top:1px solid #F2D492;display:grid;gap:9px;font-size:13.5px;line-height:1.7;color:#57534E}
+  .dl-notice-foot b{color:#78350F}
+  .dl-notice-foot a{font-weight:700;white-space:nowrap}
+  .dl-notice-check{display:flex;gap:8px;align-items:flex-start}
+  .dl-notice-check svg{flex:none;color:#0E7C4A;margin-top:3px}
+
   /* Features */
   .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   @media(max-width:960px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
@@ -314,7 +339,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>下载</h2>
-        <p>全部平台一次装齐，团队每台设备都能用。当前版本 2.0.1，下载后可对照 SHA256 校验文件完整性。</p>
+        <p>全部平台一次装齐，团队每台设备都能用。当前版本 2.0.1，下载后可对照 SHA256 校验文件完整性。浏览器若提示“通常不会下载”，见下方 <a href="#download-help" style="font-weight:700">下载提示说明</a>。</p>
       </div>
 
       <div class="dl-grid">
@@ -402,6 +427,52 @@
           <div class="spacer"></div>
           <a class="btn btn-primary btn-block" data-dl="ios" href="https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.1/fuying-platform-2.0.1-ios-unsigned.ipa">下载 iOS 版</a>
         </article>
+      </div>
+
+      <!-- 下载信任提示：浏览器拦截说明 -->
+      <div class="dl-notice" id="download-help" role="note" aria-label="浏览器下载提示说明">
+        <div class="dl-notice-head">
+          <span class="dl-notice-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+          <div>
+            <h3>浏览器提示“通常不会下载 <code>fuying-platform-2.0.1-setup.exe</code>，请在打开前确保信任”？</h3>
+            <p class="dl-notice-intro">这是 <b>Edge / Chrome 对从网站直接下载的 .exe、.apk 安装包的例行安全提醒</b>，只要不是从应用商店下载、下载量还不够大的安装包都会出现，<b>不代表文件有病毒，也不是下载站出了问题</b>。本站是本平台的官方下载站，文件就是上方卡片里的官方版本。确认文件名是 <span class="fname">fuying-platform-2.0.1-setup.exe</span> 后，按下面对应的一组步骤点“保留 / 仍要运行”即可继续，不要点删除。</p>
+          </div>
+        </div>
+
+        <div class="dl-steps">
+          <div class="dl-step">
+            <div class="dl-step-top"><span class="dl-step-num">1</span><h4>Edge 下载时被拦</h4></div>
+            <ol>
+              <li>点浏览器右上角的 <b>下载图标</b>，打开下载列表，找到这个安装包；</li>
+              <li>把鼠标停在该文件上，点右侧的 <b>…（更多）</b>；</li>
+              <li>选择 <b>保留</b>；如再弹出确认，点 <b>显示更多 → 仍然保留</b>，下载就会完成。</li>
+            </ol>
+          </div>
+          <div class="dl-step">
+            <div class="dl-step-top"><span class="dl-step-num">2</span><h4>Chrome 下载时被拦</h4></div>
+            <ol>
+              <li>点右上角 <b>下载图标</b>（或按 <b>Ctrl + J</b> 打开下载列表）；</li>
+              <li>在提示“无法安全下载 / 已阻止”处，点 <b>保留</b> 或 <b>仍然下载</b>；</li>
+              <li>下载完成后，再双击文件安装。</li>
+            </ol>
+          </div>
+          <div class="dl-step">
+            <div class="dl-step-top"><span class="dl-step-num">3</span><h4>已下载，但双击打不开 / 被拦截</h4></div>
+            <p>在“下载”文件夹里 <b>右键点安装包 → 属性</b>，在“常规”页最下方勾选 <b>解除锁定</b>，点 <b>确定</b>，然后再双击运行。这是 Windows 给网上下载文件的标记，解除后即可正常安装。</p>
+          </div>
+          <div class="dl-step">
+            <div class="dl-step-top"><span class="dl-step-num">4</span><h4>出现蓝色弹窗“Windows 已保护你的电脑”</h4></div>
+            <p>这是 SmartScreen 的提示，不用关闭窗口：点弹窗里的 <b>更多信息</b>，再点出现的 <b>仍要运行</b>，安装程序就会打开。</p>
+          </div>
+        </div>
+
+        <div class="dl-notice-foot">
+          <div class="dl-notice-check">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><b>装之前核对一下更放心：</b>文件名应为上方卡片中的官方版本，文件大小 Windows 安装版约 11.7 MB；有条件的可用卡片上的 SHA256 校验值核对完整性。文件名或大小对不上，先不要安装，直接打 <a href="tel:18822899297">18822899297</a> 核实。</span>
+          </div>
+          <div><b>为什么不能直接让提示消失？</b>这类提示无法靠修改网页关闭。要让它彻底不再出现，需要为安装包申请正规的代码签名证书（OV / EV）并积累足够的下载信誉；在完成签名之前，请按上方步骤保留下载即可，安装包本身可以正常使用。操作中卡住的，拨打服务电话 <a href="tel:18822899297">18822899297</a>，客服会一步步带你点完。</div>
+        </div>
       </div>
 
       <p class="dl-foot">
@@ -527,6 +598,7 @@
           <div class="step-num">2</div>
           <h3>按指南安装</h3>
           <p>Windows 双击安装包按向导完成（或解压便携版直接运行）；Android 下载 APK 后直接安装；iOS 需用 <strong>AltStore</strong> 以自己的免费 Apple ID 自签安装，签名有效期 7 天，到期后在 AltStore 内刷新即可。</p>
+          <p style="margin-top:9px">下载或打开时若被浏览器提示“通常不会下载……请在打开前确保信任”，或出现“Windows 已保护你的电脑”，请按下载区下方的 <a href="#download-help" style="font-weight:700">浏览器下载提示说明</a> 操作，点“保留 / 仍要运行”即可。</p>
         </div>
         <div class="step">
           <div class="step-num">3</div>
