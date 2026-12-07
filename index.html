@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>公司综合管理平台 · 官方下载站</title>
+<meta name="description" content="公司综合管理平台官方下载站：Windows、Android、iOS 2.0.1 直接下载，macOS 随 2.0.2 提供。服务电话 18822899297。" />
+<style>
+  :root{
+    --nav:#163A6B;
+    --primary:#1E5AA8;
+    --primary-dark:#17457f;
+    --primary-soft:#EAF2FB;
+    --ink:#14213A;
+    --body:#33415C;
+    --muted:#66788F;
+    --line:#DFE7F1;
+    --bg:#FFFFFF;
+    --bg-soft:#F6F9FC;
+    --green:#0E7C4A;
+    --green-bg:#E7F5ED;
+    --radius:12px;
+    --shadow-card:0 1px 2px rgba(20,33,58,.04),0 8px 24px rgba(20,33,58,.06);
+    --shadow-pop:0 2px 6px rgba(20,33,58,.06),0 20px 48px rgba(22,58,107,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;background:var(--bg);color:var(--body);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  h1,h2,h3{color:var(--ink);margin:0;line-height:1.3}
+  a{color:var(--primary)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  section{scroll-margin-top:84px}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:10px;font-size:15.5px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,transform .1s;white-space:nowrap}
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(30,90,168,.28)}
+  .btn-primary:hover{background:var(--primary-dark)}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:#C9D6E6}
+  .btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+  .btn-block{width:100%}
+  .btn-disabled{background:#EEF2F7;color:#8A9BB0;box-shadow:none;cursor:default}
+  .btn svg{flex:none}
+
+  /* ---------- Top nav ---------- */
+  header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:28px;min-height:64px;padding:7px 0}
+  .brand{display:flex;align-items:center;text-decoration:none;min-width:0;flex:none}
+  .brand-name{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:.01em;white-space:nowrap}
+  @media(max-width:380px){.brand-name{font-size:15.5px}}
+  nav.main-nav{display:flex;gap:4px;margin-left:8px}
+  nav.main-nav a{color:var(--body);text-decoration:none;font-size:15px;font-weight:500;padding:8px 13px;border-radius:8px}
+  nav.main-nav a:hover{color:var(--primary);background:var(--primary-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+  .nav-phone{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;background:var(--nav);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap}
+  .nav-phone:hover{background:var(--primary-dark)}
+  @media(max-width:900px){nav.main-nav{display:none}}
+  @media(max-width:480px){.nav-phone{padding:0 12px;font-size:13.5px}}
+
+  /* ---------- Hero ---------- */
+  .hero{background:linear-gradient(180deg,#E9F1FB 0%,#F4F8FD 58%,#FFFFFF 100%);overflow:hidden}
+  .hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center;padding:72px 0 64px}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--body);font-size:13px;font-weight:500;padding:5px 13px 5px 7px;border-radius:999px;box-shadow:var(--shadow-card)}
+  .hero-badge .dot{background:var(--green-bg);color:var(--green);font-weight:700;font-size:12px;padding:2px 9px;border-radius:999px}
+  .hero h1{font-size:46px;line-height:1.18;letter-spacing:-.015em;margin-top:22px;font-weight:800}
+  .hero .lead{margin:18px 0 0;font-size:17.5px;line-height:1.7;color:var(--body);max-width:30em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero-actions .btn{min-height:52px;padding:0 30px;font-size:16px}
+  .hero-rec{margin-top:14px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:7px}
+  .hero-rec svg{color:var(--green);flex:none}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:30px;padding-top:22px;border-top:1px solid #D8E4F2;font-size:13.5px;color:var(--muted)}
+  .hero-meta b{color:var(--ink);font-weight:600}
+  @media(max-width:960px){.hero-in{grid-template-columns:1fr;gap:40px;padding:48px 0 44px}.hero h1{font-size:36px}}
+
+  /* Product mockup (CSS 示意界面) */
+  .mock{position:relative}
+  .mock-frame{background:#fff;border:1px solid #D5E1EF;border-radius:14px;box-shadow:var(--shadow-pop);overflow:hidden}
+  .mock-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:#FBFCFE}
+  .mock-bar i{width:11px;height:11px;border-radius:50%;background:#D9E2EE;display:block}
+  .mock-bar i:first-child{background:#F0B4AC}.mock-bar i:nth-child(2){background:#F3D9A4}.mock-bar i:nth-child(3){background:#AEDCBE}
+  .mock-addr{margin-left:10px;flex:1;background:#EFF4FA;border-radius:6px;font-size:11.5px;color:var(--muted);padding:4px 10px;font-family:ui-monospace,Menlo,monospace}
+  .mock-body{display:grid;grid-template-columns:118px 1fr;min-height:252px}
+  .mock-side{border-right:1px solid var(--line);background:#F8FAFD;padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+  .mock-side .logo-line{padding:2px 6px 10px;font-size:11px;font-weight:700;color:var(--nav)}
+  .mock-nav{font-size:11.5px;color:var(--muted);padding:5px 8px;border-radius:6px;display:flex;align-items:center;gap:6px}
+  .mock-nav::before{content:"";width:6px;height:6px;border-radius:2px;background:#C4D3E6;flex:none}
+  .mock-nav.on{background:var(--primary-soft);color:var(--primary);font-weight:600}
+  .mock-nav.on::before{background:var(--primary)}
+  .mock-main{padding:16px 16px 14px}
+  .mock-title{font-size:13px;font-weight:700;color:var(--ink)}
+  .mock-sub{font-size:11px;color:var(--muted);margin-top:1px}
+  .mock-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .mock-stat{border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+  .mock-stat .k{font-size:10.5px;color:var(--muted)}
+  .mock-stat .v{font-size:15px;font-weight:700;color:#B9C8DA;margin-top:1px;letter-spacing:.06em}
+  .mock-chart{margin-top:12px;border:1px solid var(--line);border-radius:9px;padding:11px 12px 8px}
+  .mock-chart .k{font-size:10.5px;color:var(--muted);margin-bottom:8px}
+  .bars{display:flex;align-items:flex-end;gap:9px;height:56px}
+  .bars i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#7FA8D9,#C9DDF3);display:block}
+  .mock-tag{position:absolute;right:14px;bottom:-13px;background:var(--nav);color:#fff;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(22,58,107,.3)}
+  @media(max-width:480px){.mock-body{grid-template-columns:92px 1fr}.mock-stats{grid-template-columns:repeat(3,1fr);gap:6px}}
+
+  /* Trust strip */
+  .strip{border-bottom:1px solid var(--line);background:#fff}
+  .strip-in{display:flex;flex-wrap:wrap;gap:14px 40px;padding:20px 0;justify-content:space-between}
+  .strip-item{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--ink)}
+  .strip-item svg{color:var(--primary);flex:none}
+  .strip-item small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+  @media(max-width:720px){.strip-in{gap:14px 22px;justify-content:flex-start}}
+
+  /* ---------- Sections ---------- */
+  .section{padding:84px 0}
+  .section.alt{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:680px;margin-bottom:44px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-head h2{font-size:30px;font-weight:800;letter-spacing:-.01em}
+  .sec-head p{margin:12px 0 0;font-size:16px;color:var(--muted)}
+  @media(max-width:720px){.section{padding:56px 0}.sec-head h2{font-size:25px}}
+
+  /* Download cards */
+  .dl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:1080px){.dl-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.dl-grid{grid-template-columns:1fr}}
+  .dl-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:13px}
+  .dl-card.recommended{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary),0 14px 34px rgba(30,90,168,.14)}
+  .rec-badge{position:absolute;top:-11px;left:20px;background:var(--primary);color:#fff;font-size:12px;font-weight:700;padding:3px 11px;border-radius:999px;display:none}
+  .dl-card.recommended .rec-badge{display:block}
+  .os-head{display:flex;align-items:center;gap:13px}
+  .os-icon{width:46px;height:46px;border-radius:11px;background:var(--primary-soft);color:var(--nav);display:grid;place-items:center;flex:none}
+  .os-head h3{font-size:17.5px;font-weight:700}
+  .os-head .sub{font-size:13px;color:var(--muted);line-height:1.45}
+  .dl-meta{display:flex;gap:16px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0}
+  .dl-meta b{color:var(--ink);font-weight:600}
+  .req{font-size:12.5px;color:var(--muted);line-height:1.55}
+  .sha-label{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+  .sha-row{display:flex;gap:7px;align-items:stretch}
+  .sha{flex:1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;line-height:1.5;word-break:break-all;background:#F4F7FB;border:1px solid var(--line);border-radius:8px;padding:7px 9px;color:#41546E}
+  .copy-btn{flex:none;align-self:flex-start;border:1px solid var(--line);background:#fff;color:var(--primary);border-radius:8px;padding:0 11px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:32px}
+  .copy-btn:hover{border-color:var(--primary)}
+  .alt-link{font-size:13.5px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .alt-link:hover{text-decoration:underline}
+  .dl-card .spacer{flex:1}
+  .soon-note{font-size:13.5px;color:var(--muted);line-height:1.6}
+  .dl-foot{margin-top:22px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .dl-foot svg{color:var(--green);flex:none}
+
+  /* Features */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:960px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.feat-grid{grid-template-columns:1fr}}
+  .feat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-card)}
+  .feat .ic{width:42px;height:42px;border-radius:10px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;margin-bottom:13px}
+  .feat h3{font-size:16.5px;font-weight:700}
+  .feat p{margin:6px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
+
+  /* Trust / enterprise */
+  .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:960px){.trust-grid{grid-template-columns:1fr}}
+  .trust{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-card)}
+  .trust .ic{width:42px;height:42px;border-radius:10px;background:var(--nav);color:#fff;display:grid;place-items:center;margin-bottom:14px}
+  .trust h3{font-size:17.5px;font-weight:700}
+  .trust ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .trust li{display:flex;gap:9px;font-size:14.5px;color:var(--body);line-height:1.6}
+  .trust li svg{color:var(--green);flex:none;margin-top:3px}
+  .trust li b{color:var(--ink)}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:960px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-card)}
+  .step-num{width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;margin-bottom:14px}
+  .step h3{font-size:17px;font-weight:700}
+  .step p{margin:7px 0 0;font-size:14.5px;color:var(--muted);line-height:1.65}
+  .addr{margin-top:13px;background:#F4F7FB;border:1px solid var(--line);border-radius:9px;padding:9px 9px 9px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .addr code{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--ink);word-break:break-all}
+  .addr button{flex:none;border:1px solid var(--line);background:#fff;color:var(--primary);border-radius:7px;padding:5px 12px;cursor:pointer;font-size:12.5px;font-weight:600;min-height:32px}
+  .addr-label{font-size:12px;color:var(--muted);margin-top:13px;margin-bottom:-7px}
+
+  /* Support CTA */
+  .support{background:var(--nav);border-radius:16px;padding:44px 40px;display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between;color:#fff}
+  .support h2{color:#fff;font-size:26px;font-weight:800}
+  .support p{margin:9px 0 0;color:rgba(255,255,255,.85);font-size:15px;max-width:480px}
+  .support-phone{font-size:32px;font-weight:800;letter-spacing:.02em;line-height:1.15;color:#fff}
+  .support .btn{background:#fff;color:var(--nav);margin-top:12px}
+  .support .btn:hover{background:var(--primary-soft)}
+  @media(max-width:720px){.support{padding:32px 24px}.support-phone{font-size:27px}}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);background:var(--bg-soft);margin-top:84px;padding:36px 0 40px;font-size:13.5px;color:var(--muted)}
+  .footer-in{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:flex-start}
+  .footer-brand{font-weight:700;color:var(--ink);font-size:14.5px}
+  footer nav{display:flex;gap:20px;flex-wrap:wrap}
+  footer nav a{color:var(--muted);text-decoration:none}
+  footer nav a:hover{color:var(--primary)}
+  footer a.tel{color:var(--ink);font-weight:700;text-decoration:none}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);background:var(--nav);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.2s;z-index:60;box-shadow:0 10px 28px rgba(20,33,58,.28);max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ================= 顶部导航 ================= -->
+<header>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="公司综合管理平台 · 官方下载站">
+      <span class="brand-name">公司综合管理平台</span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#features">产品功能</a>
+      <a href="#download">下载</a>
+      <a href="#install">安装指南</a>
+      <a href="#support">联系客服</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-phone" href="tel:18822899297">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        18822899297
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 首屏 ================= -->
+<div class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <span class="hero-badge"><span class="dot">最新</span>版本 2.0.1 已发布 · 2026-12-07</span>
+      <h1>一个平台，<br>管好整个集团</h1>
+      <p class="lead">合同、发票、酒店、房产、商铺、费控、人事、考勤全在一个 App 里。集团总部与各子公司共用一套系统，数据互通，权限分明。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="heroDownload" href="#download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="heroDownloadText">立即下载</span>
+        </a>
+        <a class="btn btn-ghost" href="tel:18822899297">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          联系客服 18822899297
+        </a>
+      </div>
+      <p class="hero-rec" id="heroRec">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span id="heroRecText">下载链接长期有效，可随时回来下载到最新版本。</span>
+      </p>
+      <div class="hero-meta">
+        <span>当前版本 <b>2.0.1</b></span>
+        <span>支持 <b>Windows · Android · iOS</b></span>
+        <span>macOS 随 <b>2.0.2</b> 提供</span>
+      </div>
+    </div>
+
+    <!-- 产品界面示意（CSS 绘制，非真实数据） -->
+    <div class="mock" aria-hidden="true">
+      <div class="mock-frame">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="mock-addr">公司综合管理平台 · 集团驾驶舱</span></div>
+        <div class="mock-body">
+          <div class="mock-side">
+            <div class="logo-line">管理平台</div>
+            <div class="mock-nav on">驾驶舱</div>
+            <div class="mock-nav">合同台账</div>
+            <div class="mock-nav">发票税务</div>
+            <div class="mock-nav">酒店房态</div>
+            <div class="mock-nav">房产销控</div>
+            <div class="mock-nav">费控报账</div>
+            <div class="mock-nav">审批中心</div>
+          </div>
+          <div class="mock-main">
+            <div class="mock-title">集团驾驶舱</div>
+            <div class="mock-sub">各子公司经营数据集中查看</div>
+            <div class="mock-stats">
+              <div class="mock-stat"><div class="k">合同总额</div><div class="v">—</div></div>
+              <div class="mock-stat"><div class="k">待审批</div><div class="v">—</div></div>
+              <div class="mock-stat"><div class="k">今日入住</div><div class="v">—</div></div>
+            </div>
+            <div class="mock-chart">
+              <div class="k">经营趋势（示意）</div>
+              <div class="bars"><i style="height:38%"></i><i style="height:55%"></i><i style="height:46%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:78%"></i><i style="height:70%"></i><i style="height:92%"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="mock-tag">产品界面示意</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 信任要点 ================= -->
+<div class="strip">
+  <div class="wrap strip-in">
+    <div class="strip-item">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span>密码安全加密<small>Argon2id 哈希存储</small></span>
+    </div>
+    <div class="strip-item">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>三级权限隔离<small>集团 — 子公司 — 项目</small></span>
+    </div>
+    <div class="strip-item">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+      <span>私有化部署<small>服务器装在自己电脑 / 内网</small></span>
+    </div>
+    <div class="strip-item">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>安装包直发<small>不经过应用商店，链接长期有效</small></span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- ================= 平台下载 ================= -->
+  <section class="section" id="download" style="padding-bottom:70px">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>下载</h2>
+        <p>全部平台一次装齐，团队每台设备都能用。当前版本 2.0.1，下载后可对照 SHA256 校验文件完整性。</p>
+      </div>
+
+      <div class="dl-grid">
+        <!-- Windows -->
+        <article class="dl-card" id="card-windows">
+          <span class="rec-badge">为你推荐</span>
+          <div class="os-head">
+            <span class="os-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.548 10.882 4.47v7.03H3zM3 12.53h7.882v7.03L3 18.452zM12.118 4.303 21 3v8.5h-8.882zM12.118 12.53H21V21l-8.882-1.297z"/></svg></span>
+            <div><h3>Windows</h3><div class="sub">安装版 + 免安装便携版</div></div>
+          </div>
+          <div class="dl-meta"><span>版本 <b>2.0.1</b></span><span>大小 <b>11.7 MB</b></span><span>格式 <b>.exe</b></span></div>
+          <div>
+            <div class="sha-label">SHA256 · 安装版</div>
+            <div class="sha-row" style="margin-top:5px">
+              <span class="sha">90fead3497bb85abc5d01f53794d1fb814af979cb747c93c05e6655558b0dc68</span>
+              <button class="copy-btn" data-copy="90fead3497bb85abc5d01f53794d1fb814af979cb747c93c05e6655558b0dc68">复制</button>
+            </div>
+          </div>
+          <p class="req">系统要求：Windows 10 / 11（64 位）。无法安装软件的电脑可改用便携版，解压即用。</p>
+          <div class="spacer"></div>
+          <a class="btn btn-primary btn-block" data-dl="windows" href="https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.1/fuying-platform-2.0.1-setup.exe">下载 Windows 版</a>
+          <a class="alt-link" href="https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.1/fuying-platform-2.0.1-windows-portable.zip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            免安装便携版 .zip · 13.9 MB
+          </a>
+          <div>
+            <div class="sha-label">SHA256 · 便携版</div>
+            <div class="sha-row" style="margin-top:5px">
+              <span class="sha">6a4bda51c16ef37ab938dd2c479c57351f24cccb55597f3a9372002914708424</span>
+              <button class="copy-btn" data-copy="6a4bda51c16ef37ab938dd2c479c57351f24cccb55597f3a9372002914708424">复制</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- macOS -->
+        <article class="dl-card" id="card-macos">
+          <span class="rec-badge">为你推荐</span>
+          <div class="os-head">
+            <span class="os-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.94 3.6 2.88 1.45-.06 2-.93 3.74-.93s2.24.93 3.77.9c1.56-.02 2.55-1.41 3.5-2.8 1.1-1.61 1.56-3.17 1.58-3.25-.03-.01-3.04-1.17-3.07-4.6zM14.16 4.06c.8-.97 1.34-2.31 1.19-3.65-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.64z"/></svg></span>
+            <div><h3>macOS</h3><div class="sub">适用于 Mac 电脑</div></div>
+          </div>
+          <div class="dl-meta"><span>版本 <b>随 2.0.2</b></span><span>状态 <b>制作中</b></span></div>
+          <p class="soon-note">macOS 版正在制作中，将随 <b>2.0.2</b> 首次提供，发布后本页第一时间更新下载。</p>
+          <p class="req">急需在 Mac 上使用，可先联系客服了解进度。</p>
+          <div class="spacer"></div>
+          <span class="btn btn-disabled btn-block" aria-disabled="true">即将推出 · 随 2.0.2 提供</span>
+        </article>
+
+        <!-- Android -->
+        <article class="dl-card" id="card-android">
+          <span class="rec-badge">为你推荐</span>
+          <div class="os-head">
+            <span class="os-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 9.341h-14.046c-.064 0-.117.053-.117.118l.001 6.405c0 .619.49 1.12 1.097 1.12.607 0 1.098-.501 1.098-1.12v-3.422c0-.319.246-.578.549-.578s.549.259.549.578v6.906c0 .619.491 1.121 1.098 1.121.606 0 1.097-.502 1.097-1.121v-3.288c0-.319.246-.578.549-.578.303 0 .549.259.549.578v3.288c0 .619.491 1.121 1.098 1.121s1.098-.502 1.098-1.121v-6.906c0-.319.245-.578.548-.578.304 0 .549.259.549.578v3.422c0 .619.491 1.12 1.098 1.12s1.098-.501 1.098-1.12V9.459c0-.065-.053-.118-.118-.118zM4.596 3.111 5.92 5.442c-.71.564-1.255 1.322-1.58 2.204H19.66c-.325-.882-.87-1.64-1.58-2.204l1.324-2.331a.353.353 0 0 0-.613-.353l-1.383 2.435a7.453 7.453 0 0 0-5.408-1.466 7.453 7.453 0 0 0-5.408 1.466L5.209 2.758a.353.353 0 1 0-.613.353zM8.159 5.559a.706.706 0 1 1 0 1.412.706.706 0 0 1 0-1.412zm7.682 0a.706.706 0 1 1 0 1.412.706.706 0 0 1 0-1.412z"/></svg></span>
+            <div><h3>Android</h3><div class="sub">APK 安装包 · 安卓手机</div></div>
+          </div>
+          <div class="dl-meta"><span>版本 <b>2.0.1</b></span><span>大小 <b>164 MB</b></span><span>格式 <b>.apk</b></span></div>
+          <div>
+            <div class="sha-label">SHA256</div>
+            <div class="sha-row" style="margin-top:5px">
+              <span class="sha">f28829515b6946bc8557f2e76d91da21b5b2a8853b73c004a89764d44867a3c7</span>
+              <button class="copy-btn" data-copy="f28829515b6946bc8557f2e76d91da21b5b2a8853b73c004a89764d44867a3c7">复制</button>
+            </div>
+          </div>
+          <p class="req">系统要求：Android 8.0 及以上。安装前请先装好 Tailscale，手机才能连上公司服务器（见安装指南）。</p>
+          <div class="spacer"></div>
+          <a class="btn btn-primary btn-block" data-dl="android" href="https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.1/fuying-platform-2.0.1-android.apk">下载 Android 版</a>
+        </article>
+
+        <!-- iOS -->
+        <article class="dl-card" id="card-ios">
+          <span class="rec-badge">为你推荐</span>
+          <div class="os-head">
+            <span class="os-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg></span>
+            <div><h3>iOS</h3><div class="sub">IPA 安装包 · iPhone / iPad</div></div>
+          </div>
+          <div class="dl-meta"><span>版本 <b>2.0.1</b></span><span>大小 <b>8.9 MB</b></span><span>格式 <b>.ipa（未签名）</b></span></div>
+          <div>
+            <div class="sha-label">SHA256</div>
+            <div class="sha-row" style="margin-top:5px">
+              <span class="sha">166cbfe502fbf6c6af0f20846818bab1b5175d7dc93193689024ac3209fbf272</span>
+              <button class="copy-btn" data-copy="166cbfe502fbf6c6af0f20846818bab1b5175d7dc93193689024ac3209fbf272">复制</button>
+            </div>
+          </div>
+          <p class="req">系统要求：iOS 14 及以上。需用 AltStore 以自己的免费 Apple ID 自签安装，签名有效期 7 天，到期在 AltStore 内刷新即可。</p>
+          <div class="spacer"></div>
+          <a class="btn btn-primary btn-block" data-dl="ios" href="https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.1/fuying-platform-2.0.1-ios-unsigned.ipa">下载 iOS 版</a>
+        </article>
+      </div>
+
+      <p class="dl-foot">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        以上下载链接长期有效。2.0.2 正在制作中，将首次提供 macOS 版，发布后本页同步更新。
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= 产品功能 ================= -->
+  <section class="section alt" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>产品功能</h2>
+        <p>围绕集团多业态日常管理设计：一个母公司、多家独立子公司，每家子公司下辖酒店、房产、商铺等多个项目。</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></span>
+          <h3>合同台账</h3><p>合同双方公司名称、代表人、签署时间完整登记，全生命周期可查可追溯。</p>
+        </div>
+        <div class="feat">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="12" y2="15"/></svg></span>
+          <h3>发票税务</h3><p>按公司分别跟踪税额与开票流向，进项、销项一目了然。</p>
+        </div>
+        <div class="feat">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/><path d="M10 21v-3h4v3"/></svg></span>
+          <h3>酒店房态</h3><p>实时查看房态，可对接现有酒店系统，入住情况集中掌握。</p>
+        </div>
+        <div class="feat">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 21V8l6-5 6 5v13"/><path d="M10 21v-5h4v5"/><path d="M12 7h.01"/></svg></span>
+          <h3>房产销控</h3><p>在售 / 已售精确到栋、层、房号，销售进度随时可查。</p>
+        </div>
+        <div class="feat">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v11h16V10"/><path d="M2 5l1.5-3h17L22 5l-1.2 5H3.2z"/><path d="M9.5 21v-6h5v6"/></svg></span>
+          <h3>商铺出租</h3><p>商铺租赁项目独立管理，租约与经营状态集中登记。</p>
+        </div>
+        <div class="feat">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+          <h3>费控报账</h3><p>普通员工可提交费用报销，流程线上走完，不再来回跑。</p>
+        </div>
+        <div class="feat">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <h3>人事白名单</h3><p>封闭注册：子公司管理员预授权后，员工凭手机号注册，外部人员无法进入。</p>
+        </div>
+        <div class="feat">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
+          <h3>考勤打卡</h3><p>考勤记录统一汇总，与工资条联动，月底算薪有据可依。</p>
+        </div>
+        <div class="feat">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <h3>审批中心</h3><p>报销、合同等审批集中处理；工资条每月电子签名确认。</p>
+        </div>
+        <div class="feat">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>
+          <h3>AI 助手</h3><p>内置业务智能助手，协助查合同、核资金、起草公文与评估风险（结论需人工复核）。</p>
+        </div>
+        <div class="feat">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v2h18V7z"/><path d="M5 9v10M9.5 9v10M14.5 9v10M19 9v10"/><path d="M3 19h18v2H3z"/></svg></span>
+          <h3>三级权限</h3><p>集团超级管理员看全部；子公司总经理只看本公司；员工只用报销与工资条。</p>
+        </div>
+        <div class="feat">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="4" y2="10"/><line x1="10" y1="20" x2="10" y2="4"/><line x1="16" y1="20" x2="16" y2="13"/><line x1="2" y1="20" x2="22" y2="20"/></svg></span>
+          <h3>集团驾驶舱</h3><p>各子公司、各项目的经营数据汇总到一个视图，总部打开即看。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 企业可信区 ================= -->
+  <section class="section" id="trust">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>为企业内部使用而建</h2>
+        <p>数据不出内网，权限分级隔离，安装包官方直发——给管理层和 IT 都交代得清楚。</p>
+      </div>
+      <div class="trust-grid">
+        <div class="trust">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11.5 11 13.5 15 9.5"/></svg></span>
+          <h3>安全防护</h3>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Argon2id 密码加密</b>——密码以抗破解的哈希方式存储，注册账号无法被算法反推。</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>三级权限隔离</b>——集团、子公司、项目各看各的，越级看不到。</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>操作审计日志</b>——关键操作留痕，谁在什么时候做了什么可追溯。</span></li>
+          </ul>
+        </div>
+        <div class="trust">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></span>
+          <h3>私有化部署</h3>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>后端服务装在<b>公司自己的电脑</b>上运行，业务数据保存在本地。</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>手机端通过 <b>Tailscale</b> 加密通道接入内网，外出办公也能安全使用。</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>支持密码、Face ID、微信等多种登录方式，字号可按个人习惯调整。</span></li>
+          </ul>
+        </div>
+        <div class="trust">
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+          <h3>安装包直发</h3>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>安装包由本官方站直接分发，<b>不经过应用商店</b>，更新发布即达。</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>每个安装包附 <b>SHA256 校验值</b>，下载后可核对文件是否完整、未被篡改。</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>下载链接<b>长期有效</b>，新员工入职随时回来下载即可。</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 安装指南 ================= -->
+  <section class="section alt" id="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>安装指南</h2>
+        <p>三步完成安装。手机端需要先连上 Tailscale，才能访问公司服务器。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>下载对应版本</h3>
+          <p>在上方下载区按你的设备选版本：电脑用 Windows，手机用 Android 或 iOS。本页会自动为你突出当前设备的版本。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>按指南安装</h3>
+          <p>Windows 双击安装包按向导完成（或解压便携版直接运行）；Android 下载 APK 后直接安装；iOS 需用 <strong>AltStore</strong> 以自己的免费 Apple ID 自签安装，签名有效期 7 天，到期后在 AltStore 内刷新即可。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>设置服务器地址并登录</h3>
+          <p>打开 App，在登录页 / 设置里填写服务器地址。手机请先安装 Tailscale、用公司同一账号登录并保持连接，且公司电脑需保持开机并已登录。</p>
+          <div class="addr-label">电脑端（本机后端）</div>
+          <div class="addr"><code>http://127.0.0.1:8000</code><button data-copy="http://127.0.0.1:8000">复制</button></div>
+          <div class="addr-label">手机端（经 Tailscale）</div>
+          <div class="addr"><code>http://100.86.97.124:8000</code><button data-copy="http://100.86.97.124:8000">复制</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 客服 ================= -->
+  <section class="section" id="support" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="support">
+        <div>
+          <h2>客服与技术支持</h2>
+          <p>下载、安装、登录、服务器连接遇到任何问题，直接拨打服务电话，会有人一步步带你操作。App 内也设有客服中心入口，可一键直拨。</p>
+        </div>
+        <div>
+          <div class="support-phone">18822899297</div>
+          <a class="btn" href="tel:18822899297">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            立即拨打
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= 页脚 ================= -->
+<footer>
+  <div class="wrap footer-in">
+    <div>
+      <div class="footer-brand">公司综合管理平台</div>
+      <div style="margin-top:4px">© 公司综合管理平台 · 当前版本 2.0.1（2026-12-07 发布）· 下载链接长期有效</div>
+    </div>
+    <nav aria-label="页脚导航">
+      <a href="#features">产品功能</a>
+      <a href="#download">下载</a>
+      <a href="#install">安装指南</a>
+    </nav>
+    <div>服务电话：<a class="tel" href="tel:18822899297">18822899297</a></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status">已复制</div>
+
+<script>
+(function(){
+  /* ---------- 复制 ---------- */
+  var toast = document.getElementById('toast');
+  var timer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  }
+  function copyText(text){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('已复制'); }
+      catch(e){ showToast('复制失败，请长按手动复制'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){
+        showToast('已复制：' + (text.length > 30 ? text.slice(0, 30) + '…' : text));
+      }, fallback);
+    } else { fallback(); }
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){ copyText(btn.getAttribute('data-copy')); });
+  });
+
+  /* ---------- 按访问设备推荐版本（Slack 式） ---------- */
+  var ua = (navigator.userAgent || '') + ' ' + (navigator.platform || '');
+  var os = null;
+  if (/android/i.test(ua)) os = 'android';
+  else if (/iphone|ipad|ipod/i.test(ua)) os = 'ios';
+  else if (/mac/i.test(ua)) os = 'macos';
+  else if (/win/i.test(ua)) os = 'windows';
+
+  var links = {
+    windows: { url: 'https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.1/fuying-platform-2.0.1-setup.exe', label: '下载 Windows 版', note: '已按你正在使用的设备，为你推荐 Windows 版。' },
+    android: { url: 'https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.1/fuying-platform-2.0.1-android.apk', label: '下载 Android 版', note: '已按你正在使用的设备，为你推荐 Android 版。' },
+    ios:     { url: 'https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.1/fuying-platform-2.0.1-ios-unsigned.ipa', label: '下载 iOS 版', note: '已按你正在使用的设备，为你推荐 iOS 版（需 AltStore 自签）。' },
+    macos:   { url: '#download', label: '查看下载', note: 'macOS 版将随 2.0.2 提供，可先在下方查看其他平台版本。' }
+  };
+  if (os && links[os]) {
+    var heroBtn = document.getElementById('heroDownload');
+    var heroText = document.getElementById('heroDownloadText');
+    var recText = document.getElementById('heroRecText');
+    heroBtn.setAttribute('href', links[os].url);
+    heroText.textContent = links[os].label;
+    recText.textContent = links[os].note;
+    var card = document.getElementById('card-' + os);
+    if (card) card.classList.add('recommended');
+  }
+})();
+</script>
+</body>
+</html>
