@@ -434,7 +434,7 @@
           <p class="req">系统要求：Windows 10 / 11（64 位）。双击安装包按向导完成安装。无法安装软件的电脑可改用旁边的便携版。</p>
           <p class="install-tip"><b>下载后如被拦截，按下方提示操作即可</b>：见本页“浏览器下载提示说明”，Edge 点“保留”，SmartScreen 点“更多信息 → 仍要运行”。</p>
           <div class="spacer"></div>
-          <a class="btn btn-primary btn-block" data-dl="windows" href="https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.4/公司综合管理平台-Setup-2.0.4-unsigned.exe">下载 Windows 安装包</a>
+          <a class="btn btn-primary btn-block" data-dl="windows" href="https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.4/fuying-platform-2.0.4-setup.exe">下载 Windows 安装包</a>
         </article>
 
         <!-- Windows 便携版 -->
@@ -526,7 +526,7 @@
           <p class="req">Mac 桌面版。下载 DMG 后打开，把 App 拖入“应用程序”文件夹即可。</p>
           <p class="install-tip"><b>首次打开须右键打开：</b>本安装包未签名，直接双击会被系统拦截。请在“应用程序”里 <b>右键点 App → 选“打开”</b>，再在弹窗里点“打开”，之后就能正常双击使用。</p>
           <div class="spacer"></div>
-          <a class="btn btn-primary btn-block" data-dl="macos" href="https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.4/公司综合管理平台-2.0.4-macos-unsigned.dmg">下载 macOS 版</a>
+          <a class="btn btn-primary btn-block" data-dl="macos" href="https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.4/fuying-platform-2.0.4-macos-unsigned.dmg">下载 macOS 版</a>
         </article>
       </div>
 
@@ -545,8 +545,8 @@
         <div class="dl-notice-head">
           <span class="dl-notice-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
           <div>
-            <h3>浏览器提示“通常不会下载 <code>公司综合管理平台-Setup-2.0.4-unsigned.exe</code>，请在打开前确保信任”？</h3>
-            <p class="dl-notice-intro">这是 <b>Edge / Chrome 对从网站直接下载的 .exe、.apk 安装包的例行安全提醒</b>，只要不是从应用商店下载、下载量还不够大的安装包都会出现，<b>不代表文件有病毒，也不是下载站出了问题</b>。本站是本平台的官方下载站，文件就是上方卡片里的官方版本。确认文件名是 <span class="fname">公司综合管理平台-Setup-2.0.4-unsigned.exe</span> 后，按下面对应的一组步骤点“保留 / 仍要运行”即可继续，不要点删除。</p>
+            <h3>浏览器提示“通常不会下载 <code>fuying-platform-2.0.4-setup.exe</code>，请在打开前确保信任”？</h3>
+            <p class="dl-notice-intro">这是 <b>Edge / Chrome 对从网站直接下载的 .exe、.apk 安装包的例行安全提醒</b>，只要不是从应用商店下载、下载量还不够大的安装包都会出现，<b>不代表文件有病毒，也不是下载站出了问题</b>。本站是本平台的官方下载站，文件就是上方卡片里的官方版本。确认文件名是 <span class="fname">fuying-platform-2.0.4-setup.exe</span> 后，按下面对应的一组步骤点“保留 / 仍要运行”即可继续，不要点删除。</p>
           </div>
         </div>
 
@@ -806,10 +806,10 @@
   else if (/win/i.test(ua)) os = 'windows';
 
   var links = {
-    windows: { url: 'https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.4/公司综合管理平台-Setup-2.0.4-unsigned.exe', label: '下载 Windows 版', note: '已按你正在使用的设备，为你推荐 Windows 版。' },
+    windows: { url: 'https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.4/fuying-platform-2.0.4-setup.exe', label: '下载 Windows 版', note: '已按你正在使用的设备，为你推荐 Windows 版。' },
     android: { url: 'https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.4/company-management-platform-2.0.4-debug.apk', label: '下载 Android 版', note: '已按你正在使用的设备，为你推荐 Android 版。' },
     ios:     { url: '#card-ios', label: '查看 iPhone 安装指南', note: 'iPhone 不能直接点开 .ipa 安装，请按指南用 AltStore 自签安装。' },
-    macos:   { url: 'https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.4/公司综合管理平台-2.0.4-macos-unsigned.dmg', label: '下载 macOS 版', note: '已按你正在使用的设备，为你推荐 macOS 版。' }
+    macos:   { url: 'https://github.com/weili0719/fuying-platform-downloads/releases/download/v2.0.4/fuying-platform-2.0.4-macos-unsigned.dmg', label: '下载 macOS 版', note: '已按你正在使用的设备，为你推荐 macOS 版。' }
   };
   if (os && links[os]) {
     var heroBtn = document.getElementById('heroDownload');
